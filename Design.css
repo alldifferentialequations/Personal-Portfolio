@@ -279,3 +279,9 @@ header {
     column-gap: 400px;
   }
 }
+@media (200px < width < 1000px) {
+  
+  .information, .opensource-work {
+    align-items: center;
+  }
+}
