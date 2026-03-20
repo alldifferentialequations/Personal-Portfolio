@@ -1,0 +1,392 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  height: 2000px;
+}
+
+img {
+  height: 200px;
+  width: 200px;
+}
+
+.mensaje {
+  margin-top: 100px;
+  margin-bottom: 100px;
+  font-size: 36px;
+  color: #033E72;
+  font-family: "Ballet", cursive;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 15px;
+}
+
+
+.tarjeta-container {
+  height: 200px;
+  width: 200px;
+  margin-top: 100px;
+  margin-bottom: 100px;
+  margin-left: 80px;
+  perspective: 300px;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 15px;
+}
+
+.tarjeta1, .tarjeta2, .tarjeta3 {
+  height: 110px;
+  width: 70px;
+  display: flex;
+  transform: rotateX(60deg);
+  color: white;
+  box-shadow: 0px 0px 20px #353131d5;
+  font-size: 30px;
+
+  transition-property: transform;
+  transition-duration: 2s;
+  transform-origin: bottom;
+}
+
+.tarjeta1 {
+  background-color: red;
+}
+
+.tarjeta2 {
+  background-color: blue;
+  transition-delay: 1s;
+}
+
+.tarjeta3 {
+  background-color: #a21b1b9c;
+  transition-delay: 2s;
+}
+
+.tarjeta-container:hover {
+  .tarjeta1, .tarjeta2, .tarjeta3 {
+    transform: rotateX(0deg);
+  }
+}
+
+
+.giratorio-container {
+  height: 100px;
+  width: 200px;
+  margin-top: 100px;
+  margin-left: 80px;
+  margin-bottom: 130px;
+  
+  perspective-origin: 50% -300%;
+  perspective: 400px;
+}
+
+.puerta1, .puerta2 {
+  background-color: #00800085;
+  border: 3px solid #2EF318;
+  width: 100%;
+  height: 100%;
+}
+
+.puerta1 {
+  transform-style: preserve-3d;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: 3s;
+  animation-name: girar;
+}
+
+.puerta2 {
+  transform: rotateY(90deg);
+}
+
+@keyframes girar {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+
+.tarjeta {
+  margin-top: 50px;
+  margin-left: 150px;
+  margin-bottom: 50px;
+  width: 100px;
+  height: 100px;
+  position: relative;
+  perspective: 300px;
+}
+
+.cara, .adentro-right, .adentro-left {
+  position: absolute;
+  top: 0px;
+  bottom: 0px;
+  left: 0px;
+  right: 0px;
+  box-shadow: 0px 0px 3px gray;
+  border: 1px solid gray;
+}
+
+.cara {
+  background-color: green;
+  backface-visibility: hidden;
+}
+
+.adentro-left {
+  background-color: white;
+}
+
+.adentro-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cara, .adentro-left {
+  transform-origin: left;
+  
+  animation-timing-function: linear;
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+  animation-duration: 3s;
+  animation-name: carta;
+}
+
+@keyframes carta {
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+
+.containertest {
+  margin-bottom: 100px;
+  margin-left: 100px;
+  height: 100px;
+  width: 100px;
+  position: relative;
+  perspective: 200px;
+  transform: rotateY(45deg);
+  transform-style: preserve-3d;
+}
+
+.negro, .blue {
+  position: absolute;
+  top: 0px;
+  bottom: 0px;
+  left: 0px;
+  right: 0px;
+  
+}
+
+.negro {
+  background-color: black;
+}
+
+.blue {
+  transform: rotateX(45deg);
+  background-color: blue;
+}
+
+
+
+
+
+
+.container {
+  height: 100px;
+  position: relative;
+  margin-bottom: 200px;
+  transform-style: preserve-3d;
+  margin-left: 100px;
+  perspective: 300px;
+}
+
+.rotar {
+  position: absolute;
+  top: 0px;
+  bottom: 0px;
+  background-color: red;
+  width: 100px;
+  
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+  animation-duration: 2s;
+  animation-name: rotar;
+}
+
+.rotar2 {
+  position: absolute;
+  top: 0px;
+  bottom: 0px;
+  background-color: blue;
+  width: 100px;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+  animation-duration: 2s;
+  animation-name: rotar2;
+}
+
+@keyframes rotar {
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes rotar2 {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+
+.scaneo {
+  margin-left: 50px;
+  margin-top: 100px;
+  height: 100px;
+  width: 300px;
+  background-color: black;
+}
+
+.scaneo:hover {
+  .rayo {
+    animation-play-state: paused;
+  }
+}
+
+.rayo {
+  height: 100%;
+  width: 20px;
+  background-color: blue;
+  
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-duration: 1.5s;
+  animation-name: scanear;
+}
+
+@keyframes scanear {
+  to {
+    transform: translateX(280px);
+  }
+}
+
+.zoom {
+  margin-left: 60px;
+  margin-top: 100px;
+}
+
+.zoom:hover {
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: 3s;
+  animation-name: crecer;
+}
+
+@keyframes crecer {
+  33.33% {
+    transform: scale(2);
+  }
+  
+  66.66% {
+    transform: scale(25%);
+  }
+  
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+.rodando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  position: relative;
+  height: 100px;
+  width: 100px;
+  border-radius: 50%;
+  background-color: blue;
+  margin-top: 100px;
+  
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+  animation-fill-mode: forwards;
+  animation-duration: 5s;
+  animation-name: rodar;
+}
+
+.line {
+  height: 1px;
+  width: 50px;
+  background-color: white;
+  transform: rotateZ(-45deg)
+  translateX(-25px) translateY(-1px);
+  
+}
+
+@keyframes rodar {
+  to {
+    transform: translateX(calc(100vw - 120px))
+    rotateZ(360deg);
+  }
+}
+
+
+.desplazamiento-por-la-pantalla {
+  margin-top: 100px;
+  margin-left: 100px;
+  height: 100px;
+  width: 100px;
+  background-color: red;
+  
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+  animation-fill-mode: forwards;
+  animation-duration: 3s;
+  animation-name: mover;
+}
+
+@keyframes mover {
+  from{
+		transform: translateX(0);
+	}
+	to{
+		transform: translateX(calc(100vw - 200px));
+	}
+}
+
+.un-cuadro-giratorio {
+  margin-top: 100px;
+  margin-left: 100px;
+  
+  background-color: red;
+  width: 200px;
+  height: 100px;
+  
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease-in-out;
+  animation-duration: 3s;
+  animation-name: spin;
+}
+
+@keyframes spin {
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
